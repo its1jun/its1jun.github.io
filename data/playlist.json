@@ -1,6 +1,6 @@
 [
   { "src": "assets/audio/Sekaiwa_Koi_Ni_Ochiteiru.mp3", "title": "世界は恋に落ちている", "artist": "CHICO" },
   { "src": "assets/audio/River_Side.mp3", "title": "River Side", "artist": "Joe Hisaishi" },
-  { "src": "assets/audio/3_03PM.mp3", "title": "3:03PM" },
-  { "src": "assets/audio/2_23AM.mp3", "title": "2:23AM" }
+  { "src": "assets/audio/3_03pm.mp3", "title": "3:03PM" },
+  { "src": "assets/audio/2_23am.mp3", "title": "2:23AM" }
 ]
