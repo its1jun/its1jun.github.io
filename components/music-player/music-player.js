@@ -28,8 +28,8 @@ const SHUFFLE_PLAYLIST = true;
 
 // data/playlist.json을 읽지 못할 때 대신 쓰는 기본 목록
 const fallbackList = [
-  { src: "assets/audio/2_23AM.mp3", title: "2_23AM" },
-  { src: "assets/audio/3_03PM.mp3", title: "3_03PM" }
+  { src: "assets/audio/2_23am.mp3", title: "2_23AM" },
+  { src: "assets/audio/3_03pm.mp3", title: "3_03PM" }
 ];
 
 let playlist = [];
