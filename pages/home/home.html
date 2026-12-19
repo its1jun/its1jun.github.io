@@ -1,11 +1,11 @@
-<div class="page-home">
+<div class="page-home" data-loading>
 
   <!-- 히어로 -->
   <header class="hero">
     <p class="hero-eyebrow anim-float-in" style="--anim-delay: 0.05s">Hello, I'm</p>
-    <h1 class="hero-name anim-float-in" style="--anim-delay: 0.15s">權晙賢</h1>
-    <p class="hero-handle anim-float-in" style="--anim-delay: 0.25s">@its1jun</p>
-    <p class="hero-tagline anim-float-in" style="--anim-delay: 0.35s">Welcome to my little universe.</p>
+    <h1 class="hero-name anim-float-in" style="--anim-delay: 0.15s" data-field="hero_name" data-fallback="name">權晙賢</h1>
+    <p class="hero-handle anim-float-in" style="--anim-delay: 0.25s" data-field="handle" data-prefix="@">@its1jun</p>
+    <p class="hero-tagline anim-float-in" style="--anim-delay: 0.35s" data-field="tagline">Welcome to my little universe.</p>
     <a class="hero-scroll anim-float-in" style="--anim-delay: 0.5s" href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});return false;" aria-label="Scroll down">
       <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </a>
@@ -24,8 +24,8 @@
       <article class="card anim-float-in" style="--anim-delay: 0.2s">
         <h3 class="card-title">Profile</h3>
         <dl class="info">
-          <div><dt>Name</dt><dd>權晙賢</dd></div>
-          <div><dt>Nickname</dt><dd>its1jun</dd></div>
+          <div><dt>Name</dt><dd data-field="name">權晙賢</dd></div>
+          <div><dt>Nickname</dt><dd data-field="handle">its1jun</dd></div>
           <div><dt>Birthday</dt><dd class="uncertain" data-field="birthday">Uncertain</dd></div>
           <div><dt>MBTI</dt><dd class="uncertain" data-field="mbti">Uncertain</dd></div>
         </dl>
@@ -40,7 +40,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
               <span>PHOTO</span>
             </div>
-            <img src="assets/images/profile.jpg" alt="權晙賢 profile photo" onerror="this.remove()">
+            <img src="assets/images/profile.jpg" alt="權晙賢 profile photo" data-field="name" data-attr="alt" data-suffix=" profile photo" onerror="this.remove()">
           </figure>
           <dl class="info">
             <div><dt>School / Job</dt><dd class="uncertain" data-field="school_job">Uncertain</dd></div>
@@ -56,36 +56,36 @@
     <h2 class="section-title"><span>02</span> Find me</h2>
     <div class="grid grid-links">
 
-      <a class="card link-card anim-float-in" style="--anim-delay: 0.05s" href="https://www.instagram.com/its1jun/" target="_blank" rel="noopener noreferrer">
+      <a class="card link-card anim-float-in" style="--anim-delay: 0.05s" href="https://www.instagram.com/its1jun/" data-link="instagram" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
         <span class="link-name">Instagram</span>
-        <span class="link-sub">@its1jun</span>
+        <span class="link-sub" data-link-label="instagram">@its1jun</span>
       </a>
 
-      <a class="card link-card anim-float-in" style="--anim-delay: 0.15s" href="https://www.youtube.com/channel/UCuUf0NNgPZ88D5F6w5DW98g" target="_blank" rel="noopener noreferrer">
+      <a class="card link-card anim-float-in" style="--anim-delay: 0.15s" href="https://www.youtube.com/channel/UCuUf0NNgPZ88D5F6w5DW98g" data-link="youtube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
           <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
         </svg>
         <span class="link-name">YouTube</span>
-        <span class="link-sub">Channel</span>
+        <span class="link-sub" data-link-label="youtube">Channel</span>
       </a>
 
-      <a class="card link-card anim-float-in" style="--anim-delay: 0.25s" href="https://github.com/its1jun" target="_blank" rel="noopener noreferrer">
+      <a class="card link-card anim-float-in" style="--anim-delay: 0.25s" href="https://github.com/its1jun" data-link="github" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.46-1.2-1.12-1.52-1.12-1.52-.91-.64.07-.63.07-.63 1.01.07 1.54 1.07 1.54 1.07.9 1.58 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.04c.85 0 1.7.12 2.49.36 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.48A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"></path>
         </svg>
         <span class="link-name">GitHub</span>
-        <span class="link-sub">its1jun</span>
+        <span class="link-sub" data-link-label="github">its1jun</span>
       </a>
 
     </div>
   </section>
 
-  <footer class="footer">© its1jun</footer>
+  <footer class="footer" data-field="handle" data-prefix="© ">© its1jun</footer>
 </div>
 </body>

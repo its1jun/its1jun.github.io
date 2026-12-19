@@ -5,6 +5,10 @@
   padding-bottom: 9rem;   /* 왼쪽 아래 플레이어, 오른쪽 아래 메뉴에 내용이 가려지지 않게 */
 }
 
+/* 데이터(profile.json)가 채워질 때까지 글씨를 숨겨서, 바뀌기 전 글씨가 잠깐 보이는 것을 막음 */
+.page-home[data-loading] [data-field],
+.page-home[data-loading] [data-link-label] { visibility: hidden; }
+
 /* ---------- 히어로 ---------- */
 .page-home .hero {
   display: flex;
@@ -156,14 +160,6 @@
 }
 
 /* ---------- ID 카드 (사진 칸) ---------- */
-.page-home .card-id { position: relative; overflow: hidden; }
-.page-home .card-id::before {      /* 신분증 느낌의 위쪽 띠 */
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 0.3rem;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-}
 .page-home .id-body { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
 .page-home .id-body .info { width: 100%; }
 .page-home .id-body .info > div { flex-direction: column; align-items: center; gap: 0.2rem; border: 0; text-align: center; }

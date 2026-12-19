@@ -1,7 +1,13 @@
+// 사이트 메뉴 열기/닫기. 링크 주소는 data/profile.json 에서 가져온다.
+import { loadProfile, applyProfile } from "../../js/core/profile.js";
+
 // 사이트 메뉴 열기/닫기. 열림 상태는 패널의 ".visible" 클래스로만 판단한다.
 export function mount(root) {
   const toggleBtn = root.querySelector("#site-menu-toggle");
   const panel = root.querySelector("#site-menu-panel");
+
+  // 링크 주소를 profile.json 의 값으로 바꾼다. (실패해도 HTML 의 기본 주소로 동작)
+  loadProfile().then((data) => applyProfile(root, data)).catch((err) => console.error("[site-menu]", err));
 
   // ---- 메뉴 열기 / 닫기 ----
   // 패널의 열림 상태는 ".visible" 클래스 유무로만 판단한다. (hidden 속성 사용 금지)

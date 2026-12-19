@@ -1,6 +1,24 @@
 {
-  "bio": "Uncertain",
-  "birthday": "Uncertain",
-  "mbti": "Uncertain",
-  "school_job": "Uncertain"
+  "hero_name": "權晙賢",
+  "name": "권준현",
+  "handle": "its1jun",
+  "tagline": "Welcome to my little universe.",
+  "bio": "Hello, my friends.",
+  "birthday": "9 Jan 2006",
+  "mbti": "INFP",
+  "school_job": "부산외국어대학교",
+  "links": {
+    "instagram": {
+      "url": "https://www.instagram.com/its1jun/",
+      "label": "@its1jun"
+    },
+    "youtube": {
+      "url": "https://www.youtube.com/channel/UCuUf0NNgPZ88D5F6w5DW98g",
+      "label": "Channel"
+    },
+    "github": {
+      "url": "https://github.com/its1jun",
+      "label": "its1jun"
+    }
+  }
 }

@@ -42,11 +42,19 @@ export function mount(root) {
 
 `assets/audio/` 에 mp3 를 넣고 `data/playlist.json` 에 `{ "src": "...", "title": "...", "artist": "..." }` 를 추가한다. (`artist` 는 생략 가능)
 
-## 소개 문구 수정
+## 문구 / 링크 수정
 
-`data/profile.json` 의 값만 바꾸면 홈 화면에 반영된다. (`bio`, `birthday`, `mbti`, `school_job`)
-비워 두거나 `Uncertain` 으로 두면 회색 `Uncertain` 으로 표시된다.
-새 항목은 HTML 에 `data-field="키"` 를 붙인 요소를 만들고 JSON 에 같은 키를 추가한다.
+`data/profile.json` 의 값만 바꾸면 홈 화면과 메뉴에 반영된다.
+
+- `hero_name`(첫 화면의 큰 이름), `name`(Profile 의 Name, 사진 설명), `handle`, `tagline`, `bio`, `birthday`, `mbti`, `school_job`
+- `links` 의 `instagram` / `youtube` / `github` 각각 `url`(주소), `label`(카드에 보이는 글씨)
+- `hero_name` 을 비우면 `name` 과 같은 이름이 첫 화면에도 나온다.
+- `handle` 은 `@` 없이 적는다. (히어로의 `@its1jun`, Nickname, 푸터, 탭 제목에 같이 쓰인다)
+- 비워 두거나 `Uncertain` 으로 두면 HTML 에 적힌 기본 글씨가 그대로 보인다.
+
+새 문구는 HTML 요소에 `data-field="키"` 를 붙이고 JSON 에 같은 키를 추가한다.
+(`data-prefix`, `data-suffix`, `data-attr` 사용법은 `js/core/profile.js` 맨 위 설명 참고)
+링크 플랫폼을 새로 늘리려면 HTML 에 카드/아이콘을 추가하고 `data-link="이름"` 을 붙인다.
 
 ## 규칙
 
