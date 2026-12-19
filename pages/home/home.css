@@ -1,0 +1,262 @@
+/* 홈 페이지 전용 스타일 (.page-home 아래에서만 적용) */
+.page-home {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding-bottom: 9rem;   /* 왼쪽 아래 플레이어, 오른쪽 아래 메뉴에 내용이 가려지지 않게 */
+}
+
+/* ---------- 히어로 ---------- */
+.page-home .hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100lvh;   /* 모바일 주소창이 사라진 가장 큰 화면 기준 */
+  box-sizing: border-box;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+.page-home .hero-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: var(--font-md);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.page-home .hero-name {
+  margin: 0;
+  font-family: "Noto Serif KR", serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 15vw, 8rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  background: linear-gradient(120deg, #fff 10%, var(--accent) 55%, var(--accent-2) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 2rem rgba(96, 165, 250, 0.35));
+}
+.page-home .hero-handle {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.page-home .hero-tagline {
+  margin: 1.75rem 0 0;
+  font-size: var(--font-lg);
+  font-weight: 300;
+  color: rgba(232, 236, 247, 0.75);
+}
+.page-home .hero-scroll {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: 3.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--text-page);
+  animation: home-bob 2.4s ease-in-out infinite;
+}
+.page-home .hero-scroll svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes home-bob {
+  50% { transform: translateY(0.4rem); }
+}
+
+/* ---------- 섹션 ---------- */
+.page-home .section { padding: 4rem 0 1rem; }
+.page-home .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  font-family: "Noto Serif KR", serif;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 700;
+}
+.page-home .section-title span {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+
+/* ---------- 카드 ---------- */
+.page-home .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.page-home .card-wide { grid-column: 1; }
+.page-home .card-id { grid-column: 2; grid-row: 1 / span 2; }
+
+.page-home .card {
+  padding: 1.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s var(--anim-ease), border-color 0.3s, background 0.3s;
+}
+.page-home .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+.page-home .card-title {
+  margin: 0 0 0.9rem;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.page-home .card-text {
+  margin: 0;
+  font-size: var(--font-lg);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* 정보 목록 */
+.page-home .info { margin: 0; }
+.page-home .info > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: var(--font-md);
+}
+.page-home .info > div:last-child { border-bottom: 0; }
+.page-home .info dt { color: var(--text-muted); white-space: nowrap; }
+.page-home .info dd { margin: 0; text-align: right; font-weight: 500; }
+
+/* 아직 채우지 않은 값 */
+.page-home .uncertain {
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ---------- ID 카드 (사진 칸) ---------- */
+.page-home .card-id { position: relative; overflow: hidden; }
+.page-home .card-id::before {      /* 신분증 느낌의 위쪽 띠 */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.3rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.page-home .id-body { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.page-home .id-body .info { width: 100%; }
+.page-home .id-body .info > div { flex-direction: column; align-items: center; gap: 0.2rem; border: 0; text-align: center; }
+.page-home .id-body .info dd { text-align: center; font-size: var(--font-lg); }
+
+/* 사진: 3:4 비율 (증명사진 느낌). 사진이 없으면 빈 칸 표시가 보임 */
+.page-home .id-photo {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+.page-home .id-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-home .id-photo-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 0.6rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+.page-home .id-photo-empty svg {
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* ---------- 링크 카드 ---------- */
+.page-home .grid-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-home .link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.page-home .link-card svg {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.page-home .link-name { font-size: var(--font-lg); font-weight: 700; }
+.page-home .link-sub  { font-size: var(--font-sm); color: var(--text-muted); }
+.page-home .link-card:focus-visible,
+.page-home .hero-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page-home .footer {
+  margin-top: 4rem;
+  text-align: center;
+  font-size: var(--font-sm);
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 40rem) {
+  .page-home .grid,
+  .page-home .grid-links { grid-template-columns: 1fr; }
+  .page-home .card { padding: 1.25rem; }
+  .page-home .card-wide,
+  .page-home .card-id { grid-column: auto; grid-row: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .card { transition: none; }
+  .page-home .hero-scroll { animation: none; }
+  html { scroll-behavior: auto; }
+}
