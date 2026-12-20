@@ -49,7 +49,12 @@ body {
 }
 
 main {
-  padding: var(--edge);
+  /* viewport-fit=cover 로 화면 전체(노치·상태바·홈 바 영역)까지 쓰므로, 내용은 안전 영역 안쪽에 둔다 */
+  padding:
+    max(var(--edge), env(safe-area-inset-top))
+    max(var(--edge), env(safe-area-inset-right))
+    max(var(--edge), env(safe-area-inset-bottom))
+    max(var(--edge), env(safe-area-inset-left));
 }
 
 ::selection { background: rgba(96, 165, 250, 0.35); }
