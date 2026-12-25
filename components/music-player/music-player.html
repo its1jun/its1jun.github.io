@@ -3,7 +3,7 @@
      JS가 사용하는 id: player, title, title-track, title-text, title-clone, seek, current, duration,
                        prev, next, play, list-btn, volume-btn, volume, volume-value, audio
      상태 클래스(JS가 #player 에 붙였다 뗌): .expanded(펼침) / .is-playing(재생 중) / .volume-open(볼륨 바 열림)
-     클릭으로 펼침/접힘: data-player-toggle 이 붙은 두 요소(위쪽 LP판 / 곡 정보 줄)뿐 -->
+     클릭으로 펼침/접힘: data-player-toggle 이 붙은 두 요소(접힌 LP판 버튼 / 곡 정보 줄)뿐 -->
 <div class="player" id="player">
 
   <!-- LP판 그림: 한 번만 정의하고 아래에서 <use href="#record-art"> 로 재사용 -->
@@ -23,16 +23,14 @@
     </symbol>
   </svg>
 
-  <!-- 위쪽 LP판 (접힌 상태에서만 보임). 클릭하면 펼쳐짐 -->
+  <!-- 접힌 카드의 LP판 위에 겹친 투명한 버튼. 클릭하면 펼쳐짐 -->
   <div class="player-record-top" data-player-toggle role="button" tabindex="0"
        aria-expanded="false" aria-label="Expand player">
-    <svg class="record-art record-art-lg anim-spin" viewBox="0 0 128 128"><use href="#record-art"></use></svg>
-    <div class="record-hole record-hole-lg"></div>
   </div>
 
   <div class="player-card">
 
-    <!-- 1행: 안쪽 LP판 + 곡 제목 (펼쳤을 때만 보임). 클릭하면 접힘 -->
+    <!-- 1행: LP판 + 곡 제목. 펼친 상태에서 클릭하면 접힘 -->
     <div class="player-info" data-player-toggle role="button" tabindex="-1"
          aria-expanded="false" aria-label="Collapse player">
       <div class="player-info-record">

@@ -27,21 +27,18 @@
   --list-fade-end: 0.2;     /* 맨 아래 글씨의 진하기 (0 = 완전히 사라짐, 1 = 흐림 없음) */
   --controls-mb-closed: 0.25rem;  /* 볼륨 바/노래 목록이 둘 다 닫혔을 때 컨트롤 아래 여백 */
 
-  /* 접힌 카드 높이 구성 (각 줄 높이를 바꾸면 카드 높이가 자동으로 맞춰짐) */
-  --info-h-closed: 2rem;    /* 제목 줄: 제목 위아래 여백은 이 값으로 조절 */
+  /* 펼친 카드 높이 구성 (각 줄 높이를 바꾸면 카드 높이가 자동으로 맞춰짐) */
   --seek-h: 1.25rem;        /* 재생 바 줄 */
   --play-btn: 2rem;         /* 재생 버튼 지름 */
   --card-pad-bottom: 1rem;  /* 버튼 아래 여백 */
-  --card-h: calc(var(--info-h-closed) + var(--seek-h) + var(--play-btn) + var(--card-pad-bottom));
-
-  /* 펼친 상태 크기 */
-  --card-w: 10rem;
+  /* 카드 크기: 접힘 (--card-w, --record-lg) / 펼침 (--card-w-open) */
+  --card-w: min(12rem, calc(100vw - 2 * var(--edge) - var(--btn-size) - var(--gap)));
   --card-w-open: min(16.5rem, calc(100vw - 2 * var(--edge) - var(--btn-size) - var(--gap)));
   --info-h-open: 4.5rem;
   --card-h-open: calc(var(--info-h-open) + var(--seek-h) + var(--play-btn) + var(--card-pad-bottom));
 
   /* LP판, 제목 */
-  --record-lg: 8rem;
+  --record-lg: 3.75rem;     /* 접힌 카드 높이 = 접힌 LP 영역 */
   --record-sm: 3.5rem;
   --marquee-gap: 2rem;
 
@@ -74,33 +71,31 @@
 
 /* ---------- LP판 ---------- */
 .record-art { border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.record-art-lg { width: var(--record-lg); height: var(--record-lg); }
-.record-art-sm { width: var(--record-sm); height: var(--record-sm); }
+.record-art-sm { width: 100%; height: 100%; }
 
-/* LP 가운데 점: --d(LP 지름)의 15.625% 크기로 정중앙에 놓임 */
+/* LP 가운데 점: LP 지름의 15.625% 크기로 정중앙에 놓임 */
 .record-hole {
-  --d: var(--record-lg);
   position: absolute;
   z-index: 10;
-  top: calc(var(--d) / 2);
+  top: 50%;
   left: 50%;
-  width: calc(var(--d) * 0.15625);
+  width: 15.625%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--player-dark);
 }
-.record-hole-sm { --d: var(--record-sm); }
 
-/* ---------- 위쪽 LP판: 위쪽 절반만 보이고 펼치면 카드 뒤로 사라짐 ---------- */
+/* ---------- 펼치기 버튼: 접힌 카드의 LP판 위에 겹친 투명한 클릭 영역 ---------- */
 .player-record-top {
-  position: relative;
-  z-index: 0;
-  height: 4rem;
-  margin-bottom: -0.5rem;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 31;
+  width: var(--record-lg);
+  height: var(--record-lg);
+  border-radius: 50%;
   cursor: pointer;
-  clip-path: inset(-3px -3px 0.5rem -3px);   /* 카드 뒤로 들어간 부분은 그리지 않음 (유리 카드에 비쳐 점처럼 보이는 것 방지) */
-  transition: var(--ease-all);
 }
 
 /* ---------- 카드 ---------- */
@@ -110,9 +105,10 @@
   display: flex;
   flex-direction: column;
   width: var(--card-w);
-  height: var(--card-h);
+  height: var(--record-lg);
+  overflow: hidden;          /* 전환 중에 아래 줄들이 카드 밖으로 삐져나오지 않게 */
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.25rem;
+  border-radius: calc(var(--record-lg) / 2);   /* 알약 모양. 9999px 은 전환이 끝에서 튀므로 쓰지 않음 */
   background: var(--player-card-bg);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -132,15 +128,15 @@
   pointer-events: none;
 }
 
-/* ---------- 1행: 안쪽 LP판 + 곡 제목 ----------
-   접힘: LP판이 투명하고 마진이 -지름이라 자리를 차지하지 않음 (제목이 그 자리까지 사용)
-   펼침: 마진이 양수가 되며 LP판이 나타나고 제목이 밀려남 */
+/* ---------- 1행: LP판 + 곡 제목 ----------
+   접힘/펼침이 같은 LP판을 쓰고 크기와 위치만 부드럽게 바뀜 */
 .player-info {
   display: flex;
+  flex: none;
   align-items: center;
   width: 100%;
-  height: var(--info-h-closed);
-  padding: 0 0.75rem;
+  height: calc(var(--record-lg) - 2px);   /* 2px = 카드 위아래 테두리 */
+  padding: 0 0.875rem 0 0;
   pointer-events: none;  /* 접힌 상태에서는 클릭 통과 */
   transition: var(--ease-all);
 }
@@ -148,16 +144,14 @@
 .player-info-record {
   position: relative;
   flex: none;
-  width: var(--record-sm);
-  height: var(--record-sm);
-  margin-right: calc(-1 * var(--record-sm));
-  opacity: 0;
+  width: calc(var(--record-lg) - 2px);
+  height: calc(var(--record-lg) - 2px);
+  margin-right: 0.5rem;
   transition: var(--ease-all);
 }
 
 /* LP 회전은 항상 걸어 두고 재생 중이 아니면 멈춤 (접었다 펼쳐도 각도 유지) */
 .player-info-record { animation: anim-spin var(--spin-duration) linear infinite; }
-.player:not(.is-playing) .anim-spin,
 .player:not(.is-playing) .player-info-record { animation-play-state: paused; }
 
 .player-info-text {
@@ -169,25 +163,28 @@
 /* ---------- 제목 (넘치면 왼쪽으로 흐름) ----------
    바깥 상자(.player-title)가 넘친 글씨를 가리고, track 이 움직인다.
    이동 거리/시간은 JS가 --marquee-shift, --marquee-duration 으로 지정 */
+/* 잘리는 쪽 가장자리는 흐리게: 오른쪽 = 제목이 넘칠 때(.is-clipped), 왼쪽 = 흐르는 동안 */
+@property --fade-left  { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-right { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
 .player-title {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  transition: --fade-left var(--ease-all), --fade-right var(--ease-all);
   overflow: hidden;
   font-size: var(--font-lg);
   font-weight: 700;
   line-height: 1.5rem;
   white-space: nowrap;
 }
-/* 접힌 상태: 제목이 상자보다 짧으면 가운데 정렬 (길면 min-width 가 의미 없어져 왼쪽부터 흐름) */
 .player-title-track { display: flex; width: max-content; min-width: 100%; }
 
-/* 제목 글씨: 기본 = 왼쪽, 접힘 = 가운데까지 밀림 (거리는 JS가 --title-center-shift 로 지정) */
+/* 제목 글씨: 펼침 = 왼쪽, 접힘 = 가운데 (아래 "접힘 상태" 참고) */
 .player-title-track > span { flex: none; }
 
 #title-text {
   display: inline-block;
   transition: transform var(--ease-all);
-}
-.player:not(.expanded) #title-text {
-  transform: translateX(var(--title-center-shift, 0px));
 }
 
 /* ---------- 아티스트 (펼쳤을 때만 보임) ----------
@@ -208,6 +205,9 @@
 .player.expanded .player-artist { height: var(--artist-h); opacity: 1; visibility: visible; }
 .player-artist:empty { display: none; }   /* 아티스트 정보가 없는 곡은 줄 자체를 없애 제목이 가운데에 오게 함 */
 
+.player-title.is-clipped { --fade-right: 1.5rem; }
+.player-title:has(.is-running) { --fade-left: 1.5rem; }
+
 #title-clone { display: none; padding-left: var(--marquee-gap); }
 .player-title.is-overflowing #title-clone { display: block; }
 
@@ -224,6 +224,7 @@
   align-items: center;
   height: var(--seek-h);
   margin: 0 0.75rem;
+  transition: var(--ease-all);
 }
 
 .player-time {
@@ -421,24 +422,27 @@
   border-radius: 1rem;
 }
 .player-btn-play:focus-visible { border-radius: 50%; }
+.player-info:focus-visible { outline-offset: -2px; }   /* 카드의 overflow: hidden 에 잘리지 않게 */
 
 
 /* =====================================================
    펼침 상태 (.expanded)
    ===================================================== */
-.player.expanded .player-record-top { height: 0; pointer-events: none; }
+.player.expanded .player-record-top { visibility: hidden; }
 
 .player.expanded .player-card {
   width: var(--card-w-open);
+  border-radius: 1.25rem;
   height: calc(var(--card-h-open) + var(--extra-vol) + var(--extra-list));
 }
 
 .player.expanded .player-info {
   height: var(--info-h-open);
+  padding: 0 0.75rem;
   pointer-events: auto;  /* 펼쳤을 때만 클릭 가능 (접기) */
   cursor: pointer;
 }
-.player.expanded .player-info-record { margin-right: 0.75rem; opacity: 1; }
+.player.expanded .player-info-record { width: var(--record-sm); height: var(--record-sm); margin-right: 0.75rem; }
 .player.expanded .player-time { width: 2.5rem; opacity: 1; }
 .player.expanded .player-btn-side { flex-basis: 3rem; opacity: 1; visibility: visible; }
 
@@ -461,3 +465,18 @@
   .player,
   .player * { transition: none; animation: none; }
 }
+
+/* =====================================================
+   접힘 상태 레이아웃: 왼쪽 LP판 + 옆으로 긴 곡 정보 (제목 / 아티스트)
+   ===================================================== */
+.player:not(.expanded) {
+  /* 글씨 상자 폭: 카드 - LP판 - 여백(0.5rem + 0.875rem). LP판의 -2px 과 테두리 2px 은 상쇄됨 */
+  --text-w: calc(var(--card-w) - var(--record-lg) - 1.375rem);
+}
+.player:not(.expanded) .player-artist { width: fit-content; max-width: 100%; height: 1.25rem; opacity: 1; visibility: visible; }
+.player:not(.expanded) .player-artist:empty { display: none; }
+/* 가운데 정렬: text-align 은 전환이 안 되어 글씨가 튀므로 transform 으로 밀어 놓음 (넘치는 글씨는 0) */
+.player:not(.expanded) :is(#title-text, .player-artist) {
+  transform: translateX(max(0px, (var(--text-w) - 100%) / 2));
+}
+.player:not(.expanded) :is(.player-seekrow, .player-controls) { opacity: 0; visibility: hidden; }

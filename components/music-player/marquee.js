@@ -50,16 +50,16 @@ export function createMarquee(player) {
     if (e.propertyName === "width" || e.propertyName === "font-size") updateMarquee();
   });
 
-  // 제목을 바꾸고, 접힌 상태에서 가운데로 갈 거리(--title-center-shift)를 계산한다.
-  // 접힌 카드 폭 = --card-w, 좌우 padding 0.75rem씩 → 제목 상자 폭 = 카드 폭 - 1.5rem (단위: px)
+  // 펼침/접힘 도중에도 넘침 여부가 바로 반영되도록 상자와 글씨 크기를 지켜본다 (.is-clipped = 가장자리 흐림)
+  const clipObserver = new ResizeObserver(() => {
+    titleEl.classList.toggle("is-clipped", titleText.offsetWidth > titleEl.clientWidth);
+  });
+  clipObserver.observe(titleEl);
+  clipObserver.observe(titleText);
+
   function setTitle(text) {
     titleText.textContent = text;
     titleClone.textContent = text;
-    const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const cardW = parseFloat(getComputedStyle(player).getPropertyValue("--card-w")) * rootFont;
-    const boxW = cardW - 1.5 * rootFont;
-    const shift = Math.max(0, (boxW - titleText.offsetWidth) / 2);   // 긴 제목은 0 (왼쪽 유지)
-    titleTrack.style.setProperty("--title-center-shift", shift + "px");
     updateMarquee();
   }
 

@@ -112,6 +112,12 @@
   font-size: var(--font-md);
 }
 
+.site-menu-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-md);
+}
+
 .site-menu-value {
   color: var(--text-muted);
 }
