@@ -34,7 +34,7 @@ export function createMarquee(player) {
     // 복제본 너비(여백 + 글씨)만큼 이동해야 복제본 글씨가 원본 위치에 정확히 겹침
     const shift = titleClone.offsetWidth;
     titleTrack.style.setProperty("--marquee-shift", shift + "px");
-    titleTrack.style.setProperty("--marquee-duration", shift / MARQUEE_SPEED + "s");
+    titleEl.style.setProperty("--marquee-duration", shift / MARQUEE_SPEED + "s");
     scheduleMarquee();
   }
 

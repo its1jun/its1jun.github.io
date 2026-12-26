@@ -23,8 +23,8 @@
   --player-violet: #a78bfa;         /* LP 좌우 링 (회전이 보이게) */
   --player-ring: #0f1424;           /* 손잡이 테두리 */
   --player-on-accent: #03050d;      /* 포인트 색 위의 글씨/아이콘 */  /* 일반 그림자 */
-  --list-fade-h: 2.25rem;   /* 노래 목록 아래쪽 흐려지는 구간 높이 */
-  --list-fade-end: 0.2;     /* 맨 아래 글씨의 진하기 (0 = 완전히 사라짐, 1 = 흐림 없음) */
+  --list-fade-h: 2.25rem;   /* 노래 목록 위/아래 흐려지는 구간 높이 */
+  --list-fade-end: 0.2;     /* 맨 위/아래 글씨의 진하기 (0 = 완전히 사라짐, 1 = 흐림 없음) */
   --controls-mb-closed: 0.25rem;  /* 볼륨 바/노래 목록이 둘 다 닫혔을 때 컨트롤 아래 여백 */
 
   /* 펼친 카드 높이 구성 (각 줄 높이를 바꾸면 카드 높이가 자동으로 맞춰짐) */
@@ -163,14 +163,16 @@
 /* ---------- 제목 (넘치면 왼쪽으로 흐름) ----------
    바깥 상자(.player-title)가 넘친 글씨를 가리고, track 이 움직인다.
    이동 거리/시간은 JS가 --marquee-shift, --marquee-duration 으로 지정 */
-/* 잘리는 쪽 가장자리는 흐리게: 오른쪽 = 제목이 넘칠 때(.is-clipped), 왼쪽 = 흐르는 동안 */
+/* 잘리는 쪽 가장자리는 흐리게: 오른쪽 = 제목이 넘칠 때(.is-clipped), 왼쪽 = 흐르는 동안.
+   왼쪽 흐림 폭은 흐르기 시작할 때 0 → 1.5rem, 도착 직전에 1.5rem → 0 으로 글씨와 같은 속도로 변한다.
+   → 다음 제목의 첫 글자가 흐려지지 않은 채 도착해서, 멈춘 뒤에 마스크가 걷히는 모습이 없음 */
 @property --fade-left  { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --fade-right { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .player-title {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
   mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
-  transition: --fade-left var(--ease-all), --fade-right var(--ease-all);
+  transition: --fade-right var(--ease-all);
   overflow: hidden;
   font-size: var(--font-lg);
   font-weight: 700;
@@ -206,7 +208,14 @@
 .player-artist:empty { display: none; }   /* 아티스트 정보가 없는 곡은 줄 자체를 없애 제목이 가운데에 오게 함 */
 
 .player-title.is-clipped { --fade-right: 1.5rem; }
-.player-title:has(.is-running) { --fade-left: 1.5rem; }
+.player-title:has(.is-running) {
+  --fade-time: 0.6s;   /* 1.5rem(24px) ÷ 흐르는 속도(marquee.js 의 초당 40px) */
+  animation:
+    fade-left-in var(--fade-time) linear forwards,
+    fade-left-out var(--fade-time) linear calc(var(--marquee-duration) - var(--fade-time)) forwards;
+}
+@keyframes fade-left-in  { from { --fade-left: 0px; }    to { --fade-left: 1.5rem; } }
+@keyframes fade-left-out { from { --fade-left: 1.5rem; } to { --fade-left: 0px; } }
 
 #title-clone { display: none; padding-left: var(--marquee-gap); }
 .player-title.is-overflowing #title-clone { display: block; }
@@ -380,11 +389,17 @@
 /* Safari 와 옛 Chrome 용 스크롤바 숨김 (위 scrollbar-width 를 모르는 브라우저) */
 .player-list ul::-webkit-scrollbar { display: none; }
 
-/* 아래에 더 볼 곡이 있으면(JS가 .has-more 를 붙임) 목록 아래쪽을 살짝 흐리게 */
-.player-list ul.has-more {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--list-fade-h)), rgb(0 0 0 / var(--list-fade-end)));
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--list-fade-h)), rgb(0 0 0 / var(--list-fade-end)));
+/* 더 볼 곡이 있는 쪽을 살짝 흐리게: 위 = .has-less, 아래 = .has-more (JS가 붙임). 값은 가장자리 글씨의 진하기 */
+@property --list-top    { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --list-bottom { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+.player-list ul {
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--list-top)), #000 var(--list-fade-h), #000 calc(100% - var(--list-fade-h)), rgb(0 0 0 / var(--list-bottom)));
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--list-top)), #000 var(--list-fade-h), #000 calc(100% - var(--list-fade-h)), rgb(0 0 0 / var(--list-bottom)));
+  transition: --list-top var(--ease-all), --list-bottom var(--ease-all);
 }
+.player-list ul.has-less { --list-top: var(--list-fade-end); }
+.player-list ul.has-more { --list-bottom: var(--list-fade-end); }
 
 .player-list-item {
   display: block;

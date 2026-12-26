@@ -60,7 +60,6 @@ main {
 ::selection { background: rgba(96, 165, 250, 0.35); }
 html { scroll-behavior: smooth; }
 
-
 /* 사이트 전체 스크롤바 숨기기 */
 html {
   scrollbar-width: none;

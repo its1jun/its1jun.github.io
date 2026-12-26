@@ -28,11 +28,12 @@ export function createPlaylistView(player, onSelect) {
     updateListFade();                       // 항목 수가 바뀌었으니 흐림 여부를 다시 계산
   }
 
-  // 목록 아래에 더 볼 곡이 남아 있으면 ".has-more" 를 붙여 아래쪽을 흐리게 한다. (모양은 music-player.css)
+  // 목록 위에 지나간 곡이 있으면 ".has-less", 아래에 더 볼 곡이 있으면 ".has-more" 를 붙여 그쪽을 흐리게 한다. (모양은 music-player.css)
   // 다시 계산하는 때: 스크롤할 때 / 목록 높이가 바뀔 때(열기, 닫기, 볼륨 바 열림) / 항목이 새로 만들어질 때
   function updateListFade() {
     const hasMore = listEl.scrollTop + listEl.clientHeight < listEl.scrollHeight - 1;   // 1px 여유: 소수점 오차 방지
     listEl.classList.toggle("has-more", hasMore);
+    listEl.classList.toggle("has-less", listEl.scrollTop > 1);
   }
   listEl.addEventListener("scroll", updateListFade);
   new ResizeObserver(updateListFade).observe(listEl);   // 목록 높이가 바뀔 때마다 자동으로 호출됨
