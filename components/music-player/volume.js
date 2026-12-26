@@ -27,7 +27,8 @@ export function initVolume(player, audio) {
   let savedVolume = DEFAULT_VOLUME;
   try {
     const stored = localStorage.getItem(VOLUME_KEY);
-    if (stored !== null) savedVolume = Number(stored);
+    const n = stored === null || stored.trim() === "" ? NaN : Number(stored);
+    if (n >= 0 && n <= 100) savedVolume = n;   // 손상된 값은 무시
   } catch (e) {}
   applyVolume(savedVolume);
 

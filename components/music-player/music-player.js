@@ -69,6 +69,11 @@ export function mount(player) {
   prevBtn.addEventListener("click", () => playTrack(index - 1));
   nextBtn.addEventListener("click", () => playTrack(index + 1));
 
+  audio.addEventListener("error", () => {
+    setPlaying(false);
+    artistEl.textContent = "Load error";   // 제목은 그대로 두어 어떤 곡인지 보이게 함
+  });
+
   audio.addEventListener("loadedmetadata", () => {
     durationEl.textContent = formatTime(audio.duration);
   });
@@ -110,12 +115,17 @@ export function mount(player) {
   function autoPlay() {
     audio.play().catch(() => {
       const events = ["click", "keydown"];
-      function resume(e) {
+      const stop = () => {
         events.forEach((type) => document.removeEventListener(type, resume, true));
-        if (player.contains(e.target)) return;   // 플레이어를 누른 경우는 버튼 동작에 맡김
-        audio.play().catch(() => {});
+        audio.removeEventListener("play", stop);
+      };
+      function resume(e) {
+        // 재생/이전/다음/목록 버튼은 각자의 동작에 맡김
+        if (e.target.closest?.("#play, #prev, #next, .player-list-item")) return;
+        audio.play().catch(() => {});   // 실패하면 리스너를 남겨 다음 입력에 다시 시도
       }
       events.forEach((type) => document.addEventListener(type, resume, true));
+      audio.addEventListener("play", stop);   // 실제로 재생이 시작되면 해제
     });
   }
 
